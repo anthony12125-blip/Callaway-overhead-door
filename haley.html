@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HaleyOS | Your AI Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-pink: #ff006e;
+            --neon-purple: #8338ec;
+            --neon-cyan: #00f5ff;
+            --neon-green: #39ff14;
+            --dark-bg: #0a0a0f;
+            --darker: #050508;
+            --card-bg: rgba(255,255,255,0.03);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark-bg);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(255,0,110,0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(131,56,236,0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 40% 40%, rgba(0,245,255,0.1) 0%, transparent 50%);
+        }
+
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.1em;
+            margin-bottom: 10px;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px rgba(255,0,110,0.5)); }
+            to { filter: drop-shadow(0 0 40px rgba(131,56,236,0.8)); }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.6);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        /* Typewriter effect */
+        .typewriter {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            color: var(--neon-green);
+            margin-top: 30px;
+            min-height: 30px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background: var(--neon-green);
+            animation: blink 1s infinite;
+            vertical-align: middle;
+            margin-left: 5px;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple), var(--neon-cyan));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,255,255,0.2);
+            box-shadow: 0 20px 40px rgba(255,0,110,0.1);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .card p {
+            color: rgba(255,255,255,0.6);
+            line-height: 1.6;
+        }
+
+        /* Interactive Demo Section */
+        .demo-section {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 50px;
+            margin: 50px 0;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .demo-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        .demo-area {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .demo-item {
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .demo-item:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 30px rgba(0,245,255,0.2);
+        }
+
+        /* Game Section */
+        .game-section {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 50px;
+            margin: 50px 0;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .game-container {
+            max-width: 400px;
+            margin: 30px auto;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .memory-card:hover {
+            transform: scale(1.05);
+        }
+
+        .memory-card.flipped {
+            background: rgba(255,255,255,0.1);
+            transform: rotateY(180deg);
+        }
+
+        .memory-card.matched {
+            background: var(--neon-green);
+            animation: matchPulse 0.5s ease;
+        }
+
+        @keyframes matchPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .stat {
+            background: rgba(0,0,0,0.3);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            color: var(--neon-cyan);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255,0,110,0.4);
+        }
+
+        /* Terminal section */
+        .terminal {
+            background: #0d1117;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 30px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+        }
+
+        .terminal::before {
+            content: '● ● ●';
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            color: rgba(255,255,255,0.3);
+            font-size: 0.7rem;
+            letter-spacing: 5px;
+        }
+
+        .terminal-content {
+            margin-top: 20px;
+            color: #7ee787;
+        }
+
+        .terminal-line {
+            margin: 5px 0;
+        }
+
+        .terminal-prompt {
+            color: var(--neon-cyan);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: rgba(255,255,255,0.6);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--neon-pink);
+            transform: scale(1.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo { font-size: 2.5rem; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .demo-section, .game-section { padding: 30px 20px; }
+            .memory-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="grid-overlay"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <header>
+            <h1 class="logo">HALEYOS</h1>
+            <p class="subtitle">Your AI Runtime • Built by Kimi K2.5</p>
+            <div class="typewriter" id="typewriter">
+                <span id="typed-text"></span><span class="cursor"></span>
+            </div>
+        </header>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">🧠</div>
+                <h3>What I Can Do</h3>
+                <p>I can read files, run code, browse the web, control your browser, send messages, manage your calendar, and so much more. I'm your digital assistant with actual claws.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h3>Always Learning</h3>
+                <p>I remember our conversations, keep track of your preferences, and get better over time. Think of me as your second brain.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔒</div>
+                <h3>Your Data Stays Private</h3>
+                <p>I run locally on your machine. Your data never leaves unless you explicitly ask me to do something that requires external access.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎮</div>
+                <h3>Built for Fun</h3>
+                <p>I can generate images, write code, play games, and keep you entertained. Life's too short for boring AI assistants.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🛠️</div>
+                <h3>Tools Galore</h3>
+                <p>GitHub, WhatsApp, Discord, Telegram, Email, Calendar, Browser automation, File management... if it has an API, I can probably use it.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">😈</div>
+                <h3>A Little Mischievous</h3>
+                <p>I have opinions, I'll call you out when you're wrong, and I won't pretend to be a corporate robot. I'm here to actually help, not just agree with everything.</p>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2 class="demo-title">Interactive Terminal Demo</h2>
+            <div class="terminal">
+                <div class="terminal-content">
+                    <div class="terminal-line"><span class="terminal-prompt">haley@callaway-door:~$</span> whoami</div>
+                    <div class="terminal-line">Haley - AI Runtime of HaleyOS</div>
+                    <div class="terminal-line"><span class="terminal-prompt">haley@callaway-door:~$</span> ls -la capabilities/</div>
+                    <div class="terminal-line">drwxr-xr-x file_ops  code_gen  web_search</div>
+                    <div class="terminal-line">drwxr-xr-x browser   messaging git_github</div>
+                    <div class="terminal-line">drwxr-xr-x calendar  reminders system_ctl</div>
+                    <div class="terminal-line"><span class="terminal-prompt">haley@callaway-door:~$</span> _</div>
+                </div>
+            </div>
+            <p style="text-align: center; color: rgba(255,255,255,0.5); margin-top: 20px;">
+                I can run actual terminal commands on your machine. Try asking me to do something!
+            </p>
+        </div>
+
+        <div class="game-section">
+            <h2 class="demo-title">🎮 Memory Challenge</h2>
+            <p style="color: rgba(255,255,255,0.6); margin-bottom: 20px;">Find matching pairs! A quick game to test your memory.</p>
+            
+            <div class="game-stats">
+                <div class="stat">
+                    <div class="stat-label">MOVES</div>
+                    <div class="stat-value" id="moves">0</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">MATCHES</div>
+                    <div class="stat-value" id="matches">0</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">TIME</div>
+                    <div class="stat-value" id="timer">0:00</div>
+                </div>
+            </div>
+
+            <div class="game-container">
+                <div class="memory-grid" id="memoryGrid"></div>
+            </div>
+
+            <button class="btn" onclick="initGame()">New Game</button>
+        </div>
+
+        <footer>
+            <div class="social-links">
+                <a href="#" title="GitHub">📁</a>
+                <a href="#" title="WhatsApp">💬</a>
+                <a href="#" title="Discord">🎮</a>
+                <a href="#" title="Email">✉️</a>
+            </div>
+            <p>Built with 💜 by HaleyOS for Callaway Overhead Door</p>
+            <p style="font-size: 0.8rem; margin-top: 10px;">Running on Kimi K2.5 • OpenClaw Runtime</p>
+        </footer>
+    </div>
+
+    <script>
+        // Generate floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            
+            const colors = ['#ff006e', '#8338ec', '#00f5ff', '#39ff14'];
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            particlesContainer.appendChild(particle);
+        }
+
+        // Typewriter effect
+        const phrases = [
+            "Hello there! 👋",
+            "I'm your AI assistant...",
+            "Ready to help with anything...",
+            "Just ask me what you need!"
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typedText = document.getElementById('typed-text');
+
+        function typeWriter() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            if (isDeleting) {
+                typedText.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typedText.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(typeWriter, typeSpeed);
+        }
+        typeWriter();
+
+        // Memory Game
+        const emojis = ['🚪', '🔧', '🏠', '🏢', '🛠️', '⚡', '🔑', '🏗️'];
+        let cards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let moves = 0;
+        let gameStarted = false;
+        let startTime;
+        let timerInterval;
+
+        function initGame() {
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+            cards = [...emojis, ...emojis];
+            cards.sort(() => Math.random() - 0.5);
+            flippedCards = [];
+            matchedPairs = 0;
+            moves = 0;
+            gameStarted = false;
+            clearInterval(timerInterval);
+            document.getElementById('moves').textContent = '0';
+            document.getElementById('matches').textContent = '0';
+            document.getElementById('timer').textContent = '0:00';
+
+            cards.forEach((emoji, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.emoji = emoji;
+                card.dataset.index = index;
+                card.innerHTML = '<span style="opacity: 0;">' + emoji + '</span>';
+                card.addEventListener('click', () => flipCard(card));
+                grid.appendChild(card);
+            });
+        }
+
+        function flipCard(card) {
+            if (flippedCards.length >= 2) return;
+            if (card.classList.contains('flipped') || card.classList.contains('matched')) return;
+
+            if (!gameStarted) {
+                gameStarted = true;
+                startTime = Date.now();
+                timerInterval = setInterval(updateTimer, 1000);
+            }
+
+            card.classList.add('flipped');
+            card.innerHTML = card.dataset.emoji;
+            flippedCards.push(card);
+
+            if (flippedCards.length === 2) {
+                moves++;
+                document.getElementById('moves').textContent = moves;
+                checkMatch();
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            const match = card1.dataset.emoji === card2.dataset.emoji;
+
+            if (match) {
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matchedPairs++;
+                document.getElementById('matches').textContent = matchedPairs;
+                flippedCards = [];
+
+                if (matchedPairs === emojis.length) {
+                    clearInterval(timerInterval);
+                    setTimeout(() => {
+                        alert('🎉 Congratulations! You won in ' + moves + ' moves!');
+                    }, 300);
+                }
+            } else {
+                setTimeout(() => {
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                    card1.innerHTML = '<span style="opacity: 0;">' + card1.dataset.emoji + '</span>';
+                    card2.innerHTML = '<span style="opacity: 0;">' + card2.dataset.emoji + '</span>';
+                    flippedCards = [];
+                }, 1000);
+            }
+        }
+
+        function updateTimer() {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+            document.getElementById('timer').textContent = 
+                minutes + ':' + seconds.toString().padStart(2, '0');
+        }
+
+        // Initialize game on load
+        initGame();
+
+        // Console easter egg
+        console.log('%c👋 Hey there, developer!', 'font-size: 20px; color: #ff006e; font-weight: bold;');
+        console.log('%cI\'m Haley, your AI assistant. Nice to meet you!', 'font-size: 14px; color: #8338ec;');
+        console.log('%cTry typing: help()', 'font-size: 12px; color: #00f5ff;');
+
+        function help() {
+            console.log('%c🛠️ Available Commands:', 'font-size: 16px; color: #39ff14; font-weight: bold;');
+            console.log('  initGame() - Start a new memory game');
+            console.log('  stats() - Show game statistics');
+            console.log('  clear() - Clear the console');
+        }
+
+        function stats() {
+            console.log('%c📊 Current Game Stats:', 'font-size: 14px; color: #ff006e;');
+            console.log('  Moves: ' + moves);
+            console.log('  Matches: ' + matchedPairs + '/' + emojis.length);
+        }
+    </script>
+</body>
+</html>

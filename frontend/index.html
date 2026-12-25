@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Callaway Overhead Door | Jefferson City & Fulton, MO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --accent-hover: #ff6b6b;
+            --gold: #d4a373;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --white: #ffffff;
+            --shadow: 0 10px 40px rgba(0,0,0,0.15);
+            --shadow-lg: 0 25px 60px rgba(0,0,0,0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--light);
+            color: var(--primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.02em;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--primary);
+            color: var(--white);
+            padding: 10px 0;
+            font-size: 14px;
+        }
+
+        .top-bar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .top-bar a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .top-bar a:hover {
+            color: var(--accent);
+        }
+
+        .top-bar .hours {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .top-bar .hours::before {
+            content: "⏰";
+        }
+
+        .top-bar .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .top-bar .rating .stars {
+            color: var(--gold);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--white);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .logo-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--primary);
+            line-height: 1.1;
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: 12px;
+            font-family: 'Source Sans 3', sans-serif;
+            font-weight: 400;
+            color: var(--gray);
+            letter-spacing: 0.1em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 15px;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .phone-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .phone-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(233, 69, 96, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(48px, 6vw, 72px);
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 20px;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .hero-text h1 span {
+            color: var(--accent);
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 30px;
+            max-width: 500px;
+            animation: slideUp 0.8s ease-out 0.1s both;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            animation: slideUp 0.8s ease-out 0.2s both;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 12px 20px;
+            border-radius: 50px;
+            color: white;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge-icon {
+            color: var(--gold);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            animation: slideUp 0.8s ease-out 0.3s both;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeIn 1s ease-out 0.4s both;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-image-placeholder {
+            width: 100%;
+            height: 450px;
+            background: linear-gradient(145deg, #2a2a4a, #1a1a3a);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 80px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 40px,
+                rgba(255,255,255,0.03) 40px,
+                rgba(255,255,255,0.03) 42px
+            );
+        }
+
+        .hero-image-placeholder span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 24px;
+            margin-top: 15px;
+            opacity: 0.7;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .floating-card.card-1 {
+            bottom: -20px;
+            left: -30px;
+        }
+
+        .floating-card.card-2 {
+            top: 20px;
+            right: -20px;
+            animation-delay: 1s;
+        }
+
+        .floating-card .number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 36px;
+            color: var(--accent);
+        }
+
+        .floating-card .label {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        /* Trust Section */
+        .trust-section {
+            background: white;
+            padding: 30px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .trust-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--gray);
+        }
+
+        .trust-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .trust-text strong {
+            display: block;
+            color: var(--primary);
+            font-size: 16px;
+        }
+
+        .trust-text span {
+            font-size: 13px;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background: var(--light);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 25px;
+        }
+
+        .service-card h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .service-card p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .service-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .service-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: var(--primary);
+        }
+
+        .service-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .service-price {
+            display: inline-block;
+            background: var(--light);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 14px;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .price-card {
+            background: var(--light);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .price-card:hover {
+            border-color: var(--accent);
+            transform: scale(1.02);
+        }
+
+        .price-card.featured {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .price-card.featured .price-amount,
+        .price-card.featured h3 {
+            color: white;
+        }
+
+        .price-card.featured .price-desc {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .price-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .price-card h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .price-amount {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .price-desc {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .price-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .price-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .price-card.featured .price-features li {
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        /* Brands Section */
+        .brands {
+            padding: 80px 0;
+            background: var(--primary);
+        }
+
+        .brands h2 {
+            color: white;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .brands-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .brand-item {
+            background: rgba(255,255,255,0.1);
+            padding: 25px 40px;
+            border-radius: 15px;
+            color: white;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 24px;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .brand-item:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-5px);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 0;
+            background: var(--light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .testimonial-stars {
+            color: var(--gold);
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-text {
+            font-size: 17px;
+            line-height: 1.8;
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .author-info strong {
+            display: block;
+            color: var(--primary);
+        }
+
+        .author-info span {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 20px;
+        }
+
+        .faq-item {
+            background: var(--light);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: rgba(233, 69, 96, 0.05);
+        }
+
+        .faq-answer {
+            padding: 0 30px 25px;
+            color: var(--gray);
+            line-height: 1.7;
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-question {
+            color: var(--accent);
+        }
+
+        /* Service Area */
+        .service-area {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            text-align: center;
+        }
+
+        .service-area h2 {
+            margin-bottom: 30px;
+        }
+
+        .area-list {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .area-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px 30px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 100px 0;
+            background: var(--accent);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .cta h2 {
+            color: white;
+            font-size: 56px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .cta p {
+            color: rgba(255,255,255,0.9);
+            font-size: 20px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .cta .btn-primary {
+            background: white;
+            color: var(--accent);
+        }
+
+        .cta .btn-primary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .cta .btn-secondary {
+            border-color: white;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand h3 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 20px;
+        }
+
+        .footer-social a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        footer h4 {
+            font-size: 18px;
+            margin-bottom: 25px;
+            color: var(--gold);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+        }
+
+        /* Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+        }
+
+        .chat-toggle {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 30px rgba(233, 69, 96, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-toggle.active {
+            background: var(--primary);
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 400px;
+            height: 550px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .chat-window.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-avatar {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .chat-header-info h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+        .chat-header-info span {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .chat-status {
+            width: 10px;
+            height: 10px;
+            background: #4ade80;
+            border-radius: 50%;
+            margin-left: auto;
+            animation: pulse-dot 2s infinite;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .message.bot {
+            flex-direction: row;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .message.bot .message-avatar {
+            background: var(--primary);
+            color: white;
+        }
+
+        .message.user .message-avatar {
+            background: var(--accent);
+            color: white;
+        }
+
+        .message-content {
+            max-width: 75%;
+            padding: 12px 16px;
+            border-radius: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .message.bot .message-content {
+            background: white;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .message.user .message-content {
+            background: var(--accent);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .quick-replies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .quick-reply {
+            background: var(--light);
+            border: 1px solid #ddd;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quick-reply:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 5px;
+            padding: 15px;
+            background: white;
+            border-radius: 15px;
+            width: fit-content;
+        }
+
+        .typing-indicator span {
+            width: 8px;
+            height: 8px;
+            background: #ccc;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-indicator span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-indicator span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .chat-input {
+            padding: 15px 20px;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .chat-input input:focus {
+            border-color: var(--accent);
+        }
+
+        .chat-input button {
+            width: 45px;
+            height: 45px;
+            background: var(--accent);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .chat-input button:hover {
+            background: var(--accent-hover);
+            transform: scale(1.05);
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.3; }
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes typing {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text p {
+                margin: 0 auto 30px;
+            }
+
+            .hero-badges {
+                justify-content: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-text h1 {
+                font-size: 42px;
+            }
+
+            .section-header h2 {
+                font-size: 36px;
+            }
+
+            .services-grid,
+            .testimonials-grid,
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-window {
+                width: calc(100vw - 40px);
+                height: 70vh;
+                right: -15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <div class="hours">Mon-Fri: 8 AM - 5 PM | <a href="tel:5736425843">Emergency Service Available</a></div>
+            <div class="rating">
+                <span class="stars">★★★★★</span>
+                <span>A+ BBB Rating | Since 1998</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">
+                <div class="logo-icon">🚪</div>
+                <div class="logo-text">
+                    CALLAWAY OVERHEAD DOOR
+                    <span>JEFFERSON CITY & FULTON, MO</span>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="tel:5736425843" class="phone-btn">
+                    📞 (573) 642-5843
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>YOUR GARAGE DOOR <span>EXPERTS</span></h1>
+                <p>Family-owned since 1998. When you call, the owner shows up. We guarantee 100% satisfaction on every installation and repair.</p>
+                <div class="hero-badges">
+                    <div class="badge">
+                        <span class="badge-icon">✓</span>
+                        Lifetime Warranty
+                    </div>
+                    <div class="badge">
+                        <span class="badge-icon">⭐</span>
+                        A+ BBB Rating
+                    </div>
+                    <div class="badge">
+                        <span class="badge-icon">🏠</span>
+                        Locally Owned
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">
+                        Get Free Quote →
+                    </a>
+                    <a href="tel:5736425843" class="btn btn-secondary">
+                        📞 Call Now
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-placeholder">
+                    🏠
+                    <span>QUALITY GARAGE DOORS</span>
+                </div>
+                <div class="floating-card card-1">
+                    <div class="number">25+</div>
+                    <div class="label">Years Experience</div>
+                </div>
+                <div class="floating-card card-2">
+                    <div class="number">1000+</div>
+                    <div class="label">Doors Installed</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Indicators -->
+    <section class="trust-section">
+        <div class="trust-content">
+            <div class="trust-item">
+                <div class="trust-icon">🛡️</div>
+                <div class="trust-text">
+                    <strong>Licensed & Insured</strong>
+                    <span>Full protection on every job</span>
+                </div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">💰</div>
+                <div class="trust-text">
+                    <strong>Price Match Guarantee</strong>
+                    <span>We'll match any competitor's offer</span>
+                </div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">⚡</div>
+                <div class="trust-text">
+                    <strong>Same-Day Service</strong>
+                    <span>Available for emergencies</span>
+                </div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">✅</div>
+                <div class="trust-text">
+                    <strong>100% Satisfaction</strong>
+                    <span>Money-back guarantee</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>OUR SERVICES</h2>
+                <p>Complete garage door solutions for residential, commercial, and industrial properties throughout Jefferson City and Fulton, MO.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🚪</div>
+                    <h3>GARAGE DOOR INSTALLATION</h3>
+                    <p>Professional installation of all major brands including Clopay, Amarr, Wayne Dalton, and C.H.I. We help you choose the perfect door for your budget and style.</p>
+                    <ul class="service-list">
+                        <li>Steel, aluminum, wood & composite doors</li>
+                        <li>Insulated options (R-values up to 20+)</li>
+                        <li>Carriage house & contemporary styles</li>
+                        <li>Single, double & custom sizes</li>
+                    </ul>
+                    <span class="service-price">Starting at $750 installed</span>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>GARAGE DOOR REPAIR</h3>
+                    <p>Fast, reliable repairs for all garage door problems. Our experienced technicians diagnose issues quickly and fix them right the first time.</p>
+                    <ul class="service-list">
+                        <li>Broken spring replacement</li>
+                        <li>Cable repair & replacement</li>
+                        <li>Safety sensor alignment</li>
+                        <li>Track & roller repair</li>
+                    </ul>
+                    <span class="service-price">Service calls from $85</span>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚙️</div>
+                    <h3>OPENER INSTALLATION</h3>
+                    <p>Upgrade to a modern, quiet, smart-home-ready garage door opener. We install LiftMaster, Chamberlain, and Genie openers with battery backup.</p>
+                    <ul class="service-list">
+                        <li>Belt, chain & wall-mount drives</li>
+                        <li>WiFi & smartphone control</li>
+                        <li>Battery backup systems</li>
+                        <li>MyQ smart home integration</li>
+                    </ul>
+                    <span class="service-price">Starting at $350 installed</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>TRANSPARENT PRICING</h2>
+                <p>No hidden fees. No surprises. Get an honest quote before we start any work.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <div class="price-icon">🔧</div>
+                    <h3>Basic Repair</h3>
+                    <div class="price-amount">$85 - $250</div>
+                    <div class="price-desc">Common repairs & adjustments</div>
+                    <ul class="price-features">
+                        <li>✓ Sensor realignment</li>
+                        <li>✓ Track adjustment</li>
+                        <li>✓ Roller replacement</li>
+                        <li>✓ Weatherseal replacement</li>
+                        <li>✓ Lubrication & tune-up</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Get Quote</a>
+                </div>
+                <div class="price-card featured">
+                    <div class="price-icon">⭐</div>
+                    <h3>Most Popular</h3>
+                    <div class="price-amount">$150 - $400</div>
+                    <div class="price-desc">Spring & cable repairs</div>
+                    <ul class="price-features">
+                        <li>✓ Torsion spring replacement</li>
+                        <li>✓ Extension spring replacement</li>
+                        <li>✓ Cable repair/replacement</li>
+                        <li>✓ Safety inspection included</li>
+                        <li>✓ Parts & labor warranty</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Get Quote</a>
+                </div>
+                <div class="price-card">
+                    <div class="price-icon">🚪</div>
+                    <h3>New Installation</h3>
+                    <div class="price-amount">$750 - $3,500+</div>
+                    <div class="price-desc">Complete door replacement</div>
+                    <ul class="price-features">
+                        <li>✓ Door removal & disposal</li>
+                        <li>✓ New door & hardware</li>
+                        <li>✓ Professional installation</li>
+                        <li>✓ Opener upgrade available</li>
+                        <li>✓ Lifetime warranty</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Get Quote</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands">
+        <div class="container">
+            <h2>TRUSTED BRANDS WE INSTALL & SERVICE</h2>
+            <div class="brands-grid">
+                <div class="brand-item">CLOPAY</div>
+                <div class="brand-item">AMARR</div>
+                <div class="brand-item">WAYNE DALTON</div>
+                <div class="brand-item">C.H.I.</div>
+                <div class="brand-item">LIFTMASTER</div>
+                <div class="brand-item">CHAMBERLAIN</div>
+                <div class="brand-item">GENIE</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>WHAT OUR CUSTOMERS SAY</h2>
+                <p>Don't just take our word for it. Here's what our neighbors in Jefferson City and Fulton have to say.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Called them on a Saturday morning when my spring broke. The owner himself came out within 2 hours and had it fixed in no time. Honest pricing, no surprise charges. This is how business should be done!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JM</div>
+                        <div class="author-info">
+                            <strong>John M.</strong>
+                            <span>Jefferson City, MO</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"We needed a complete new garage door installation. They helped us pick the perfect style, the price was competitive, and the installation was flawless. Our neighbors keep asking who did the work!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ST</div>
+                        <div class="author-info">
+                            <strong>Sarah T.</strong>
+                            <span>Fulton, MO</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"After getting quotes from three different companies, Callaway was the most reasonable AND the most professional. They matched a lower quote and did better work. Lifetime warranty sealed the deal."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RK</div>
+                        <div class="author-info">
+                            <strong>Robert K.</strong>
+                            <span>Columbia, MO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>FREQUENTLY ASKED QUESTIONS</h2>
+                <p>Got questions? We've got answers. If you don't see what you're looking for, just ask our chatbot or give us a call.</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item active">
+                    <div class="faq-question">
+                        How long does a garage door installation take?
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        A standard residential garage door installation typically takes 4-6 hours. This includes removing the old door, installing the new door, setting up the opener, and testing everything to ensure proper operation. Complex installations or custom doors may take longer.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How do I know if my garage door spring is broken?
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Common signs include: the door feels extremely heavy when lifting manually, the door only opens 6 inches then stops, you heard a loud bang from the garage, or the door is crooked/uneven. Never attempt to fix springs yourself—they're under extreme tension and can cause serious injury.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What areas do you service?
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        We proudly serve Jefferson City, Fulton, Columbia, and surrounding communities in Callaway and Cole counties. If you're unsure whether we service your area, just give us a call or ask our chatbot!
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Do you offer emergency services?
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! We understand that a broken garage door can be a security issue or trap your car. We offer same-day emergency service for urgent repairs. Call us at (573) 642-5843 and let us know it's an emergency.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What brands of garage doors do you install?
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        We install and service all major brands including Clopay, Amarr, Wayne Dalton, C.H.I., and more. For openers, we work with LiftMaster, Chamberlain, Genie, and other leading manufacturers. We'll help you find the perfect door for your style and budget.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What does the lifetime warranty cover?
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Our lifetime warranty on residential installations covers defects in materials and workmanship for as long as you own your home. This includes the door panels, springs, and hardware. Opener warranties vary by manufacturer but typically include motor coverage for 5-10 years.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Area -->
+    <section class="service-area">
+        <div class="container">
+            <h2>PROUDLY SERVING CENTRAL MISSOURI</h2>
+            <div class="area-list">
+                <div class="area-item">📍 Jefferson City</div>
+                <div class="area-item">📍 Fulton</div>
+                <div class="area-item">📍 Columbia</div>
+                <div class="area-item">📍 Holts Summit</div>
+                <div class="area-item">📍 Ashland</div>
+                <div class="area-item">📍 Auxvasse</div>
+            </div>
+            <p>Don't see your city? Call us—we likely service your area!</p>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="contact">
+        <div class="container">
+            <h2>READY TO GET STARTED?</h2>
+            <p>Get your free, no-obligation quote today. The owner will personally ensure your satisfaction.</p>
+            <div class="cta-buttons">
+                <a href="tel:5737613604" class="btn btn-primary">📞 Jefferson City: (573) 761-3604</a>
+                <a href="tel:5736425843" class="btn btn-secondary">📞 Fulton: (573) 642-5843</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>CALLAWAY OVERHEAD DOOR</h3>
+                    <p>Family-owned and operated since 1998. When you call, the owner shows up. That's our promise to every customer in Jefferson City and Fulton, MO.</p>
+                    <div class="footer-social">
+                        <a href="#">📘</a>
+                        <a href="#">📸</a>
+                        <a href="#">🐦</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>SERVICES</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">Garage Door Installation</a></li>
+                        <li><a href="#services">Garage Door Repair</a></li>
+                        <li><a href="#services">Opener Installation</a></li>
+                        <li><a href="#services">Commercial Doors</a></li>
+                        <li><a href="#services">Emergency Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>QUICK LINKS</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#testimonials">Reviews</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>CONTACT US</h4>
+                    <ul class="footer-links">
+                        <li>📞 Fulton: (573) 642-5843</li>
+                        <li>📞 Jeff City: (573) 761-3604</li>
+                        <li>⏰ Mon-Fri: 8 AM - 5 PM</li>
+                        <li>📍 Serving Central Missouri</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Callaway Overhead Door. All rights reserved.</p>
+                <p>Licensed & Insured | A+ BBB Rating</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <div class="chat-avatar">🚪</div>
+                <div class="chat-header-info">
+                    <h4>CALLAWAY ASSISTANT</h4>
+                    <span>Ask us anything about garage doors!</span>
+                </div>
+                <div class="chat-status"></div>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    <div class="message-avatar">🚪</div>
+                    <div>
+                        <div class="message-content">
+                            Hi there! 👋 I'm the Callaway Overhead Door assistant. I can help you with questions about garage door installation, repairs, pricing, and scheduling. What can I help you with today?
+                        </div>
+                        <div class="quick-replies">
+                            <button class="quick-reply" onclick="sendQuickReply('How much does a new garage door cost?')">💰 Pricing Info</button>
+                            <button class="quick-reply" onclick="sendQuickReply('My garage door won\\'t open')">🔧 Repair Help</button>
+                            <button class="quick-reply" onclick="sendQuickReply('I need a free quote')">📋 Get a Quote</button>
+                            <button class="quick-reply" onclick="sendQuickReply('What areas do you service?')">📍 Service Area</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="userInput" placeholder="Type your message..." onkeypress="handleKeyPress(event)">
+                <button onclick="sendMessage()">➤</button>
+            </div>
+        </div>
+        <button class="chat-toggle" id="chatToggle" onclick="toggleChat()">💬</button>
+    </div>
+
+    <script>
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Close all items
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Chat Widget
+        const chatWindow = document.getElementById('chatWindow');
+        const chatToggle = document.getElementById('chatToggle');
+        const chatMessages = document.getElementById('chatMessages');
+        const userInput = document.getElementById('userInput');
+
+        // Chat configuration - LLM agnostic
+        const CHAT_CONFIG = {
+            provider: 'gemini', // Options: 'gemini', 'openai', 'anthropic', 'local'
+            apiEndpoint: '', // Will be set based on provider
+            apiKey: '', // Set via environment or config
+            model: 'gemini-pro'
+        };
+
+        // Business context for the AI
+        const BUSINESS_CONTEXT = `You are a helpful assistant for Callaway Overhead Door, a family-owned garage door company in Jefferson City and Fulton, Missouri. Founded in 1998 by the current owner who still personally handles calls and ensures 100% customer satisfaction.
+
+KEY BUSINESS INFO:
+- Phone: Fulton (573) 642-5843, Jefferson City (573) 761-3604
+- Hours: Monday-Friday 8 AM - 5 PM (emergency service available)
+- Service Area: Jefferson City, Fulton, Columbia, Holts Summit, Ashland, Auxvasse, and surrounding Central Missouri
+- A+ BBB Rating, Lifetime warranty on residential installations, Price match guarantee
+
+SERVICES & PRICING:
+1. Garage Door Installation: $750-$3,500+ depending on door type, size, material
+   - Single car steel door: $750-$1,200
+   - Double car steel door: $1,000-$1,800
+   - Insulated doors: Add $200-$500
+   - Carriage house style: $1,500-$3,000+
+   - Custom/wood doors: $2,500-$5,000+
+
+2. Garage Door Repair: $85-$400
+   - Service call/diagnosis: $85
+   - Spring replacement: $150-$350 (torsion), $100-$250 (extension)
+   - Cable repair: $100-$200
+   - Sensor alignment: $85-$150
+   - Track repair: $125-$250
+   - Roller replacement: $100-$200
+
+3. Opener Installation: $350-$700
+   - Basic chain drive: $350-$450
+   - Belt drive (quiet): $400-$550
+   - Smart/WiFi enabled: $450-$700
+   - Battery backup: Add $100-$150
+
+BRANDS WE INSTALL:
+- Doors: Clopay, Amarr, Wayne Dalton, C.H.I., Overhead Door
+- Openers: LiftMaster, Chamberlain, Genie
+
+COMMON ISSUES:
+- Broken spring: Loud bang, door very heavy, only opens 6 inches
+- Sensor problems: Door won't close, reverses, lights blinking
+- Off track: Door crooked, grinding noise, stuck
+- Cable issues: Door hangs unevenly, visible frayed cables
+
+SAFETY WARNINGS: Always tell customers NEVER to attempt spring or cable repairs themselves - these components are under extreme tension and can cause serious injury.
+
+RESPONSE GUIDELINES:
+- Be friendly, professional, and helpful
+- Provide specific pricing ranges when asked
+- Always encourage them to call for an exact quote
+- For emergencies, emphasize same-day service availability
+- If they want to schedule, encourage them to call directly
+- Be concise but thorough`;
+
+        function toggleChat() {
+            chatWindow.classList.toggle('active');
+            chatToggle.classList.toggle('active');
+            chatToggle.innerHTML = chatWindow.classList.contains('active') ? '✕' : '💬';
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function addMessage(content, isBot = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isBot ? 'bot' : 'user'}`;
+            
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.textContent = isBot ? '🚪' : '👤';
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.textContent = content;
+            
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(contentDiv);
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTyping() {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message bot';
+            typingDiv.id = 'typing-indicator';
+            typingDiv.innerHTML = `
+                <div class="message-avatar">🚪</div>
+                <div class="typing-indicator">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            `;
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function hideTyping() {
+            const typing = document.getElementById('typing-indicator');
+            if (typing) typing.remove();
+        }
+
+        function sendQuickReply(text) {
+            userInput.value = text;
+            sendMessage();
+        }
+
+        async function sendMessage() {
+            const message = userInput.value.trim();
+            if (!message) return;
+            
+            addMessage(message, false);
+            userInput.value = '';
+            showTyping();
+            
+            try {
+                const response = await getAIResponse(message);
+                hideTyping();
+                addMessage(response, true);
+            } catch (error) {
+                hideTyping();
+                addMessage("I apologize, but I'm having trouble connecting right now. Please call us directly at (573) 642-5843 and we'll be happy to help!", true);
+            }
+        }
+
+        // LLM-agnostic response function
+        async function getAIResponse(userMessage) {
+            // For demo purposes, using a rule-based fallback
+            // In production, this would call the actual LLM API
+            
+            const message = userMessage.toLowerCase();
+            
+            // Pricing questions
+            if (message.includes('cost') || message.includes('price') || message.includes('how much')) {
+                if (message.includes('spring')) {
+                    return "Spring replacement typically costs $150-$350 for torsion springs or $100-$250 for extension springs, including parts and labor. The exact price depends on your door size and spring type. Would you like a free on-site quote? Just call us at (573) 642-5843!";
+                }
+                if (message.includes('opener') || message.includes('motor')) {
+                    return "Garage door opener installation ranges from $350-$700 depending on the type:\n\n• Chain drive (affordable): $350-$450\n• Belt drive (quiet): $400-$550\n• Smart/WiFi enabled: $450-$700\n\nWe install LiftMaster, Chamberlain, and Genie. Want a specific recommendation? Call us at (573) 642-5843!";
+                }
+                if (message.includes('install') || message.includes('new door') || message.includes('replacement')) {
+                    return "New garage door installation ranges from $750-$3,500+ depending on size and style:\n\n• Single car steel: $750-$1,200\n• Double car steel: $1,000-$1,800\n• Insulated: Add $200-$500\n• Carriage house: $1,500-$3,000+\n\nWe offer a lifetime warranty on residential installations! Call (573) 642-5843 for a free quote.";
+                }
+                return "Our pricing is transparent with no hidden fees:\n\n• Service call: $85\n• Common repairs: $85-$250\n• Spring/cable repair: $150-$400\n• New door installation: $750-$3,500+\n• Opener installation: $350-$700\n\nWe'll match any competitor's price! Call (573) 642-5843 for an exact quote.";
+            }
+            
+            // Repair/problem questions
+            if (message.includes('won\'t open') || message.includes('won\'t close') || message.includes('broken') || message.includes('stuck')) {
+                if (message.includes('close')) {
+                    return "If your door won't close, it's usually a sensor issue:\n\n1. Check for obstructions near the sensors\n2. Clean the sensor lenses\n3. Make sure sensors are aligned (lights should be solid, not blinking)\n\nIf that doesn't work, the sensors may need adjustment or replacement ($85-$150). Call us at (573) 642-5843 for same-day service!";
+                }
+                return "A door that won't open is often caused by a broken spring. Signs include:\n\n• Loud bang from the garage\n• Door feels extremely heavy\n• Door only opens a few inches\n\n⚠️ NEVER attempt to fix springs yourself—they're under extreme tension. Call us immediately at (573) 642-5843 for safe, same-day repair!";
+            }
+            
+            // Service area
+            if (message.includes('area') || message.includes('location') || message.includes('where') || message.includes('service')) {
+                return "We proudly serve Central Missouri including:\n\n📍 Jefferson City\n📍 Fulton\n📍 Columbia\n📍 Holts Summit\n📍 Ashland\n📍 Auxvasse\n\nNot sure if we cover your area? Just call (573) 642-5843 and we'll let you know!";
+            }
+            
+            // Quote/scheduling
+            if (message.includes('quote') || message.includes('estimate') || message.includes('schedule') || message.includes('appointment')) {
+                return "Great! We'd be happy to provide a free, no-obligation quote. The owner personally handles estimates to ensure accuracy.\n\n📞 Jefferson City: (573) 761-3604\n📞 Fulton: (573) 642-5843\n\nOr tell me more about what you need and I can give you a ballpark estimate right now!";
+            }
+            
+            // Hours/emergency
+            if (message.includes('hour') || message.includes('open') || message.includes('emergency')) {
+                return "Our regular hours are Monday-Friday, 8 AM - 5 PM.\n\n🚨 For emergencies (broken spring, door stuck open, security concerns), we offer same-day service! Just call (573) 642-5843 and let us know it's urgent.";
+            }
+            
+            // Brands
+            if (message.includes('brand') || message.includes('clopay') || message.includes('amarr') || message.includes('liftmaster')) {
+                return "We install and service all major brands:\n\n🚪 Doors: Clopay, Amarr, Wayne Dalton, C.H.I., Overhead Door\n⚙️ Openers: LiftMaster, Chamberlain, Genie\n\nEach brand has different strengths—Clopay for variety, Wayne Dalton for innovation, LiftMaster for smart features. We'll help you choose the best fit for your needs and budget!";
+            }
+            
+            // Warranty
+            if (message.includes('warranty') || message.includes('guarantee')) {
+                return "We stand behind our work!\n\n✅ Lifetime warranty on all residential door installations\n✅ Parts & labor warranty on repairs\n✅ 100% satisfaction guarantee\n✅ Price match guarantee\n\nThe owner personally ensures every job is done right. That's been our promise since 1998!";
+            }
+            
+            // Default response
+            return "Thanks for your message! I'd be happy to help with information about:\n\n• Garage door installation & pricing\n• Repair services\n• Opener options\n• Scheduling a free quote\n\nWhat would you like to know more about? Or feel free to call us directly at (573) 642-5843!";
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
